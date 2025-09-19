@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda Page</title>
+
+    <!-- CDN Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+    <style type="text/tailwindcss">
+        /* Import font dari assets */
+        @font-face {
+            font-family: lato;
+            src: url("assets/font/Lato-Regular.ttf") format("truetype");
+        }
+
+        /* Initialization color theme */
+        @theme {
+            --color-primary: #3ECF4C;
+            --color-secondary: #FFBD3A;
+            --color-tertiary: #F64920;
+        }
+        
+        /* Initialization font family */
+        body {
+            font-family: var(--font-lato);
+        }
+    </style>
+</head>
+<body class="w-full min-h-screen bg-secondary/10">
+    <!-- Navbar -->
+    <div class="sticky top-0 z-50 w-full px-4 py-2 bg-white shadow-md lg:px-2">
+        <div class="flex items-center justify-between w-full max-w-6xl mx-auto">
+            <!-- Logo -->
+            <a href="#" >
+                <img src="assets/image/logo.svg" alt="logo" class="w-32 lg:w-50">
+            </a>
+
+            <!-- Kategori & Avatar DESKTOP-->
+            <div class="items-center hidden gap-4 lg:gap-8 lg:flex">
+                <p class="font-medium text-gray-600">Kategori</p>
+                <img src="assets/image/avatar-women.png" alt="avatar" class="w-8 rounded-lg lg:w-10">
+            </div>
+            
+            <!-- Kategori & Avatar MOBILE-->
+            <div class="block sm:hidden">
+                <button command="show-modal" commandfor="drawer" class="px-2 py-1 text-sm font-semibold text-white rounded-md hover:cursor-pointer hover:bg-gray-200 ">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 15.5V17.5H22V15.5H2ZM2 10.5V12.5H22V10.5H2ZM2 5.5V7.5H22V5.5H2Z" fill="#4A505C"/>
+                    </svg>
+                </button>
+
+                <el-dialog>
+                    <dialog id="drawer" aria-labelledby="drawer-title" class="fixed inset-0 overflow-hidden bg-transparent size-auto max-h-none max-w-none not-open:hidden backdrop:bg-transparent">
+                        <el-dialog-backdrop class="absolute inset-0 transition-opacity duration-500 ease-in-out bg-gray-900/50 data-closed:opacity-0"></el-dialog-backdrop>
+
+                        <div tabindex="0" class="absolute inset-0 pl-10 focus:outline-none sm:pl-16">
+                            <el-dialog-panel class="relative block max-w-md ml-auto transition duration-500 ease-in-out transform group/dialog-panel size-full data-closed:translate-x-full sm:duration-700">
+                                <!-- Close button, show/hide based on slide-over state. -->
+                                <div class="absolute top-0 left-0 flex pt-4 pr-2 -ml-8 duration-500 ease-in-out group-data-closed/dialog-panel:opacity-0 sm:-ml-10 sm:pr-4">
+                                    <button type="button" command="close" commandfor="drawer" class="relative text-gray-400 rounded-md hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+                                        <span class="absolute -inset-2.5"></span>
+                                        <span class="sr-only">Close panel</span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+                                        <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <!-- Drawer Content -->
+                                <div class="relative flex flex-col h-full py-6 overflow-y-auto bg-white shadow-xl after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-white/10">
+                                    <!-- Content -->
+                                    <div class="relative flex flex-col justify-between flex-1 px-4 mt-6 sm:px-6">
+                                        <!-- Your content -->
+                                        <h2 class="text-base font-semibold">Kategori</h2>
+
+                                        <button class="flex items-center justify-between w-full px-2 py-1.5 hover:bg-gray-200 hover:cursor-pointer rounded-lg">
+                                            <div class="flex items-center gap-2">
+                                                <img src="assets/image/avatar-women.png" alt="avatar" class="w-10 rounded-lg">   
+
+                                                <div class="text-left">
+                                                    <p class="font-semibold">Nama Lengkap</p>
+                                                    <p class="text-sm font-medium -mt-0.5 text-gray-500">Email@gmail.com</p>
+                                                </div>
+                                            </div>
+
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="rotate-90" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M8.58984 16.59L13.1698 12L8.58984 7.41L9.99984 6L15.9998 12L9.99984 18L8.58984 16.59Z" fill="#3A3541" fill-opacity="0.54"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </el-dialog-panel>
+                        </div>
+                    </dialog>
+                </el-dialog>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Section -->
+    <div class="w-full">
+        <div class="flex flex-col items-center justify-between w-full max-w-6xl gap-6 px-4 py-6 mx-auto lg:gap-10 lg:px-0 lg:py-16">
+            <!-- Hero -->
+             <div class="relative w-full rounded-lg bg-black/80">
+                <img src="assets/image/bg-hero-img.jpg" alt="bg-hero" class="absolute object-cover w-full h-full rounded-lg bg-black-80 -z-10">
+                
+                <div class="relative z-10 max-w-4xl px-4 py-6 mx-auto text-center text-white lg:py-14 lg:px-8">
+                    <h1 class="text-2xl font-bold lg:text-5xl">Revolusi Pembelajaran: Temukan Ilmu Baru melalui Platform Video Interaktif!</h1>
+
+                    <p class="mt-2 text-sm lg:text-base">Temukan ilmu baru yang menarik dan mendalam melalui koleksi video pembelajaran berkualitas tinggi. Tidak hanya itu, Anda juga dapat berpartisipasi dalam latihan interaktif yang akan meningkatkan pemahaman Anda.</p>
+
+                    <button class="px-2 py-2 mt-6 text-white rounded-lg bg-primary lg:px-6 lg:py-1.5 hover:cursor-pointer transition text-sm lg:text-base duration-150 ease-in-out delay-50 hover:scale-105">Temukan video course untuk Dipelajari!</button>
+                </div>
+            </div>
+
+             <!-- Koleksi -->
+              <div class="w-full rounded-lg">
+                <!-- Judul -->
+                <h2 class="mb-1 text-2xl font-bold lg:text-3xl">Koleksi Video Pembelajaran Unggulan</h2>
+                <p class="text-sm text-gray-600 lg:text-base">Jelajahi Dunia Pengetahuan Melalui Pilihan Kami!</p>
+
+                <!-- Kategori video -->
+                <div class="flex items-center px-2 pb-4 my-10 space-x-8 overflow-x-auto lg:pb-0">
+                    <button class="flex flex-col gap-2 hover:cursor-pointer">
+                        <p class="font-medium text-nowrap text-tertiary">Semua Kelas</p>
+                        <div class="w-3/4 h-2 rounded-full bg-tertiary"></div>
+                    </button>
+                    <button class="flex flex-col gap-2 hover:cursor-pointer">
+                        <p class="font-medium text-gray-600 text-nowrap">Pemasaran</p>
+                        <div class="w-3/4 h-2 rounded-full bg-tertiary/0"></div>
+                    </button>
+                    <button class="flex flex-col gap-2 hover:cursor-pointer">
+                        <p class="font-medium text-gray-600 text-nowrap">Desain</p>
+                        <div class="w-3/4 h-2 rounded-full bg-tertiary/0"></div>
+                    </button>
+                    <button class="flex flex-col gap-2 hover:cursor-pointer">
+                        <p class="font-medium text-gray-600 text-nowrap">Pengembangan Diri</p>
+                        <div class="w-3/4 h-2 rounded-full bg-tertiary/0"></div>
+                    </button>
+                    <button class="flex flex-col gap-2 hover:cursor-pointer">
+                        <p class="font-medium text-gray-600 text-nowrap">Bisnis</p>
+                        <div class="w-3/4 h-2 rounded-full bg-tertiary/0"></div>
+                    </button>
+                </div>
+
+                <!-- List Video -->
+                <div class="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
+                    <!-- Card Video -->
+                    <div class="w-full p-4 transition duration-150 ease-in-out bg-white border border-gray-200 rounded-lg delay-50 lg:p-6 hover:cursor-pointer hover:scale-105 hover:-translate-y-1">
+                        <div class="flex flex-row gap-2 lg:flex-col">
+                            <!-- Cover image Video -->
+                            <img src="assets/image/cover-img.jpg" alt="video-1" class="object-cover w-24 rounded-lg h-22 lg:w-full lg:h-48">
+
+                            <!-- Description Video -->
+                            <div class="space-y-2 lg:my-2">
+                                <h3 class="font-semibold lg:text-lg text-base/5">Big 4 Auditor Financial Analyst</h3>
+                                <p class="hidden font-semibold text-gray-500 line-clamp-2 lg:block">Mulai transformasi dengan instruktur profesional, harga yang terjangkau, dan  kurikulum terbaik</p>
+
+                                <!-- Author Video -->
+                                <div class="flex items-center gap-2 lg:my-4">
+                                    <img src="assets/image/avatar-men.png" alt="author-img" class="w-8 h-8 rounded-lg lg:w-12 lg:h-12">
+
+                                    <div>
+                                        <h2 class="text-sm font-semibold lg:text-base">Andika Syamsiana</h2>
+                                        <p class="text-xs text-gray-500 lg:text-sm">Senior accountant di <span class="font-semibold text-black">Gojek</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Rating & Harga Video -->
+                          <div class="flex items-center justify-between my-2 lg:my-0">
+                            <div class="flex items-center gap-2">
+                                <img src="assets/image/icon/rating.svg" alt="star" class="fill-yellow-200">
+
+                                <p class="text-gray-500 underline">3.5 (86)</p>
+                            </div>
+                            <p class="text-2xl font-semibold text-primary">Rp 100K</p>
+                          </div>
+                    </div>
+                    <!-- Card Video -->
+                    <div class="w-full p-4 transition duration-150 ease-in-out bg-white border border-gray-200 rounded-lg delay-50 lg:p-6 hover:cursor-pointer hover:scale-105 hover:-translate-y-1">
+                        <div class="flex flex-row gap-2 lg:flex-col">
+                            <!-- Cover image Video -->
+                            <img src="assets/image/cover-img.jpg" alt="video-1" class="object-cover w-24 rounded-lg h-22 lg:w-full lg:h-48">
+
+                            <!-- Description Video -->
+                            <div class="space-y-2 lg:my-2">
+                                <h3 class="font-semibold lg:text-lg text-base/5">Big 4 Auditor Financial Analyst</h3>
+                                <p class="hidden font-semibold text-gray-500 line-clamp-2 lg:block">Mulai transformasi dengan instruktur profesional, harga yang terjangkau, dan  kurikulum terbaik</p>
+
+                                <!-- Author Video -->
+                                <div class="flex items-center gap-2 lg:my-4">
+                                    <img src="assets/image/avatar-men.png" alt="author-img" class="w-8 h-8 rounded-lg lg:w-12 lg:h-12">
+
+                                    <div>
+                                        <h2 class="text-sm font-semibold lg:text-base">Andika Syamsiana</h2>
+                                        <p class="text-xs text-gray-500 lg:text-sm">Senior accountant di <span class="font-semibold text-black">Gojek</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Rating & Harga Video -->
+                          <div class="flex items-center justify-between my-2 lg:my-0">
+                            <div class="flex items-center gap-2">
+                                <img src="assets/image/icon/rating.svg" alt="star" class="fill-yellow-200">
+
+                                <p class="text-gray-500 underline">3.5 (86)</p>
+                            </div>
+                            <p class="text-2xl font-semibold text-primary">Rp 100K</p>
+                          </div>
+                    </div>
+                    <!-- Card Video -->
+                    <div class="w-full p-4 transition duration-150 ease-in-out bg-white border border-gray-200 rounded-lg delay-50 lg:p-6 hover:cursor-pointer hover:scale-105 hover:-translate-y-1">
+                        <div class="flex flex-row gap-2 lg:flex-col">
+                            <!-- Cover image Video -->
+                            <img src="assets/image/cover-img.jpg" alt="video-1" class="object-cover w-24 rounded-lg h-22 lg:w-full lg:h-48">
+
+                            <!-- Description Video -->
+                            <div class="space-y-2 lg:my-2">
+                                <h3 class="font-semibold lg:text-lg text-base/5">Big 4 Auditor Financial Analyst</h3>
+                                <p class="hidden font-semibold text-gray-500 line-clamp-2 lg:block">Mulai transformasi dengan instruktur profesional, harga yang terjangkau, dan  kurikulum terbaik</p>
+
+                                <!-- Author Video -->
+                                <div class="flex items-center gap-2 lg:my-4">
+                                    <img src="assets/image/avatar-men.png" alt="author-img" class="w-8 h-8 rounded-lg lg:w-12 lg:h-12">
+
+                                    <div>
+                                        <h2 class="text-sm font-semibold lg:text-base">Andika Syamsiana</h2>
+                                        <p class="text-xs text-gray-500 lg:text-sm">Senior accountant di <span class="font-semibold text-black">Gojek</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Rating & Harga Video -->
+                          <div class="flex items-center justify-between my-2 lg:my-0">
+                            <div class="flex items-center gap-2">
+                                <img src="assets/image/icon/rating.svg" alt="star" class="fill-yellow-200">
+
+                                <p class="text-gray-500 underline">3.5 (86)</p>
+                            </div>
+                            <p class="text-2xl font-semibold text-primary">Rp 100K</p>
+                          </div>
+                    </div>
+                    <!-- Card Video -->
+                    <div class="w-full p-4 transition duration-150 ease-in-out bg-white border border-gray-200 rounded-lg delay-50 lg:p-6 hover:cursor-pointer hover:scale-105 hover:-translate-y-1">
+                        <div class="flex flex-row gap-2 lg:flex-col">
+                            <!-- Cover image Video -->
+                            <img src="assets/image/cover-img.jpg" alt="video-1" class="object-cover w-24 rounded-lg h-22 lg:w-full lg:h-48">
+
+                            <!-- Description Video -->
+                            <div class="space-y-2 lg:my-2">
+                                <h3 class="font-semibold lg:text-lg text-base/5">Big 4 Auditor Financial Analyst</h3>
+                                <p class="hidden font-semibold text-gray-500 line-clamp-2 lg:block">Mulai transformasi dengan instruktur profesional, harga yang terjangkau, dan  kurikulum terbaik</p>
+
+                                <!-- Author Video -->
+                                <div class="flex items-center gap-2 lg:my-4">
+                                    <img src="assets/image/avatar-men.png" alt="author-img" class="w-8 h-8 rounded-lg lg:w-12 lg:h-12">
+
+                                    <div>
+                                        <h2 class="text-sm font-semibold lg:text-base">Andika Syamsiana</h2>
+                                        <p class="text-xs text-gray-500 lg:text-sm">Senior accountant di <span class="font-semibold text-black">Gojek</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Rating & Harga Video -->
+                          <div class="flex items-center justify-between my-2 lg:my-0">
+                            <div class="flex items-center gap-2">
+                                <img src="assets/image/icon/rating.svg" alt="star" class="fill-yellow-200">
+
+                                <p class="text-gray-500 underline">3.5 (86)</p>
+                            </div>
+                            <p class="text-2xl font-semibold text-primary">Rp 100K</p>
+                          </div>
+                    </div>
+                    <!-- Card Video -->
+                    <div class="w-full p-4 transition duration-150 ease-in-out bg-white border border-gray-200 rounded-lg delay-50 lg:p-6 hover:cursor-pointer hover:scale-105 hover:-translate-y-1">
+                        <div class="flex flex-row gap-2 lg:flex-col">
+                            <!-- Cover image Video -->
+                            <img src="assets/image/cover-img.jpg" alt="video-1" class="object-cover w-24 rounded-lg h-22 lg:w-full lg:h-48">
+
+                            <!-- Description Video -->
+                            <div class="space-y-2 lg:my-2">
+                                <h3 class="font-semibold lg:text-lg text-base/5">Big 4 Auditor Financial Analyst</h3>
+                                <p class="hidden font-semibold text-gray-500 line-clamp-2 lg:block">Mulai transformasi dengan instruktur profesional, harga yang terjangkau, dan  kurikulum terbaik</p>
+
+                                <!-- Author Video -->
+                                <div class="flex items-center gap-2 lg:my-4">
+                                    <img src="assets/image/avatar-men.png" alt="author-img" class="w-8 h-8 rounded-lg lg:w-12 lg:h-12">
+
+                                    <div>
+                                        <h2 class="text-sm font-semibold lg:text-base">Andika Syamsiana</h2>
+                                        <p class="text-xs text-gray-500 lg:text-sm">Senior accountant di <span class="font-semibold text-black">Gojek</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Rating & Harga Video -->
+                          <div class="flex items-center justify-between my-2 lg:my-0">
+                            <div class="flex items-center gap-2">
+                                <img src="assets/image/icon/rating.svg" alt="star" class="fill-yellow-200">
+
+                                <p class="text-gray-500 underline">3.5 (86)</p>
+                            </div>
+                            <p class="text-2xl font-semibold text-primary">Rp 100K</p>
+                          </div>
+                    </div>
+                    <!-- Card Video -->
+                    <div class="w-full p-4 transition duration-150 ease-in-out bg-white border border-gray-200 rounded-lg delay-50 lg:p-6 hover:cursor-pointer hover:scale-105 hover:-translate-y-1">
+                        <div class="flex flex-row gap-2 lg:flex-col">
+                            <!-- Cover image Video -->
+                            <img src="assets/image/cover-img.jpg" alt="video-1" class="object-cover w-24 rounded-lg h-22 lg:w-full lg:h-48">
+
+                            <!-- Description Video -->
+                            <div class="space-y-2 lg:my-2">
+                                <h3 class="font-semibold lg:text-lg text-base/5">Big 4 Auditor Financial Analyst</h3>
+                                <p class="hidden font-semibold text-gray-500 line-clamp-2 lg:block">Mulai transformasi dengan instruktur profesional, harga yang terjangkau, dan  kurikulum terbaik</p>
+
+                                <!-- Author Video -->
+                                <div class="flex items-center gap-2 lg:my-4">
+                                    <img src="assets/image/avatar-men.png" alt="author-img" class="w-8 h-8 rounded-lg lg:w-12 lg:h-12">
+
+                                    <div>
+                                        <h2 class="text-sm font-semibold lg:text-base">Andika Syamsiana</h2>
+                                        <p class="text-xs text-gray-500 lg:text-sm">Senior accountant di <span class="font-semibold text-black">Gojek</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Rating & Harga Video -->
+                          <div class="flex items-center justify-between my-2 lg:my-0">
+                            <div class="flex items-center gap-2">
+                                <img src="assets/image/icon/rating.svg" alt="star" class="fill-yellow-200">
+
+                                <p class="text-gray-500 underline">3.5 (86)</p>
+                            </div>
+                            <p class="text-2xl font-semibold text-primary">Rp 100K</p>
+                          </div>
+                    </div>
+                    <!-- Card Video -->
+                    <div class="w-full p-4 transition duration-150 ease-in-out bg-white border border-gray-200 rounded-lg delay-50 lg:p-6 hover:cursor-pointer hover:scale-105 hover:-translate-y-1">
+                        <div class="flex flex-row gap-2 lg:flex-col">
+                            <!-- Cover image Video -->
+                            <img src="assets/image/cover-img.jpg" alt="video-1" class="object-cover w-24 rounded-lg h-22 lg:w-full lg:h-48">
+
+                            <!-- Description Video -->
+                            <div class="space-y-2 lg:my-2">
+                                <h3 class="font-semibold lg:text-lg text-base/5">Big 4 Auditor Financial Analyst</h3>
+                                <p class="hidden font-semibold text-gray-500 line-clamp-2 lg:block">Mulai transformasi dengan instruktur profesional, harga yang terjangkau, dan  kurikulum terbaik</p>
+
+                                <!-- Author Video -->
+                                <div class="flex items-center gap-2 lg:my-4">
+                                    <img src="assets/image/avatar-men.png" alt="author-img" class="w-8 h-8 rounded-lg lg:w-12 lg:h-12">
+
+                                    <div>
+                                        <h2 class="text-sm font-semibold lg:text-base">Andika Syamsiana</h2>
+                                        <p class="text-xs text-gray-500 lg:text-sm">Senior accountant di <span class="font-semibold text-black">Gojek</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Rating & Harga Video -->
+                          <div class="flex items-center justify-between my-2 lg:my-0">
+                            <div class="flex items-center gap-2">
+                                <img src="assets/image/icon/rating.svg" alt="star" class="fill-yellow-200">
+
+                                <p class="text-gray-500 underline">3.5 (86)</p>
+                            </div>
+                            <p class="text-2xl font-semibold text-primary">Rp 100K</p>
+                          </div>
+                    </div>
+                    <!-- Card Video -->
+                    <div class="w-full p-4 transition duration-150 ease-in-out bg-white border border-gray-200 rounded-lg delay-50 lg:p-6 hover:cursor-pointer hover:scale-105 hover:-translate-y-1">
+                        <div class="flex flex-row gap-2 lg:flex-col">
+                            <!-- Cover image Video -->
+                            <img src="assets/image/cover-img.jpg" alt="video-1" class="object-cover w-24 rounded-lg h-22 lg:w-full lg:h-48">
+
+                            <!-- Description Video -->
+                            <div class="space-y-2 lg:my-2">
+                                <h3 class="font-semibold lg:text-lg text-base/5">Big 4 Auditor Financial Analyst</h3>
+                                <p class="hidden font-semibold text-gray-500 line-clamp-2 lg:block">Mulai transformasi dengan instruktur profesional, harga yang terjangkau, dan  kurikulum terbaik</p>
+
+                                <!-- Author Video -->
+                                <div class="flex items-center gap-2 lg:my-4">
+                                    <img src="assets/image/avatar-men.png" alt="author-img" class="w-8 h-8 rounded-lg lg:w-12 lg:h-12">
+
+                                    <div>
+                                        <h2 class="text-sm font-semibold lg:text-base">Andika Syamsiana</h2>
+                                        <p class="text-xs text-gray-500 lg:text-sm">Senior accountant di <span class="font-semibold text-black">Gojek</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Rating & Harga Video -->
+                          <div class="flex items-center justify-between my-2 lg:my-0">
+                            <div class="flex items-center gap-2">
+                                <img src="assets/image/icon/rating.svg" alt="star" class="fill-yellow-200">
+
+                                <p class="text-gray-500 underline">3.5 (86)</p>
+                            </div>
+                            <p class="text-2xl font-semibold text-primary">Rp 100K</p>
+                          </div>
+                    </div>
+                    <!-- Card Video -->
+                    <div class="w-full p-4 transition duration-150 ease-in-out bg-white border border-gray-200 rounded-lg delay-50 lg:p-6 hover:cursor-pointer hover:scale-105 hover:-translate-y-1">
+                        <div class="flex flex-row gap-2 lg:flex-col">
+                            <!-- Cover image Video -->
+                            <img src="assets/image/cover-img.jpg" alt="video-1" class="object-cover w-24 rounded-lg h-22 lg:w-full lg:h-48">
+
+                            <!-- Description Video -->
+                            <div class="space-y-2 lg:my-2">
+                                <h3 class="font-semibold lg:text-lg text-base/5">Big 4 Auditor Financial Analyst</h3>
+                                <p class="hidden font-semibold text-gray-500 line-clamp-2 lg:block">Mulai transformasi dengan instruktur profesional, harga yang terjangkau, dan  kurikulum terbaik</p>
+
+                                <!-- Author Video -->
+                                <div class="flex items-center gap-2 lg:my-4">
+                                    <img src="assets/image/avatar-men.png" alt="author-img" class="w-8 h-8 rounded-lg lg:w-12 lg:h-12">
+
+                                    <div>
+                                        <h2 class="text-sm font-semibold lg:text-base">Andika Syamsiana</h2>
+                                        <p class="text-xs text-gray-500 lg:text-sm">Senior accountant di <span class="font-semibold text-black">Gojek</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Rating & Harga Video -->
+                          <div class="flex items-center justify-between my-2 lg:my-0">
+                            <div class="flex items-center gap-2">
+                                <img src="assets/image/icon/rating.svg" alt="star" class="fill-yellow-200">
+
+                                <p class="text-gray-500 underline">3.5 (86)</p>
+                            </div>
+                            <p class="text-2xl font-semibold text-primary">Rp 100K</p>
+                          </div>
+                    </div>
+                </div>
+              </div>
+
+             <!-- News Latter -->
+              <div class="relative w-full rounded-lg bg-black/80">
+                <img src="assets/image/bg-news-img.jpg" alt="bg-news" class="absolute object-cover w-full h-full rounded-lg bg-black-80 -z-10">
+                
+                <div class="relative z-10 max-w-lg px-6 mx-auto text-center text-white py-14 lg:px-8">
+                    <p class="text-base lg:text-lg">NEWSLATTER</p>
+                    <h2 class="mb-2 text-2xl font-medium lg:text-3xl">Mau Belajar Lebih Banyak?</h2>
+                    <p class="text-sm lg:text-base">Daftarkan dirimu untuk mendapatkan informasi terbaru dan penawaran spesial dari program-program terbaik harisenin.com</p>
+
+                    <div class="flex flex-col w-full gap-4 mt-8 text-black lg:relative">
+                        <input type="text" placeholder="Masukkan Emailmu" class="w-full p-2 text-center text-black bg-white rounded-lg lg:px-4 lg:py-4 lg:text-left lg:pl-8 focus:outline-none">
+
+                        <button class="flex items-center justify-center h-10 px-6 py-4 font-semibold text-white transition duration-150 ease-in-out rounded-lg delay-50 hover:scale-105 lg:-translate-y-1/2 lg:absolute right-2 top-1/2 bg-secondary hover:cursor-pointer">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="w-full py-6 bg-white lg:py-10">
+       <div class="flex flex-col items-center justify-between w-full max-w-6xl mx-auto">
+            <div class="flex flex-col items-start w-full gap-4 px-4 lg:flex-row lg:justify-between">
+                <!-- About & Kategori -->
+                <div class="flex flex-col space-y-2 lg:space-y-4 max-w-96">
+                    <a href="#" >
+                        <img src="assets/image/logo.svg" alt="logo" class="w-50 -ms-2">
+                    </a>
+
+                    <p class="font-semibold lg:text-lg">Gali Potensi Anda Melalui Pembelajaran Video di hariesok.id!</p>
+                    <p class="lg:text-lg">Jl. Usman Effendi No. 50 Lowokwaru, Malang</p>
+                    <p class="lg:text-lg">+62-877-7123-1234</p>
+                </div>
+
+                <!-- Kategori & Perusahaan & Komunitas DESKTOP -->
+                <div class="hidden lg:block">
+                    <div class="grid grid-cols-1 gap-10 lg:grid-cols-3">
+                        <div>
+                            <h3 class="font-semibold">Kategori</h3>
+                            <ol class="mt-2 space-y-2 font-semibold text-gray-500">
+                                <li><a href="#" class="hover:underline">Digital & Teknologi</a></li>
+                                <li><a href="#" class="hover:underline">Pemasaran</a></li>
+                                <li><a href="#" class="hover:underline">Manajemen Bisnis</a></li>
+                                <li><a href="#" class="hover:underline">Pengembangan Diri</a></li>
+                                <li><a href="#" class="hover:underline">Desain</a></li>
+                            </ol>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Perusahaan</h3>
+                            <ol class="mt-2 space-y-2 font-semibold text-gray-500">
+                                <li><a href="#" class="hover:underline">Tentang Kami</a></li>
+                                <li><a href="#" class="hover:underline">FAQ</a></li>
+                                <li><a href="#" class="hover:underline">Kebijakan Privasi</a></li>
+                                <li><a href="#" class="hover:underline">Ketentuan Layanan</a></li>
+                                <li><a href="#" class="hover:underline">Bantuan</a></li>
+                            </ol>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Komunitas</h3>
+                            <ol class="mt-2 space-y-2 font-semibold text-gray-500">
+                                <li><a href="#" class="hover:underline">Tips Sukses</a></li>
+                                <li><a href="#" class="hover:underline">Blog</a></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori & Perusahaan & Komunitas MOBILE -->
+                <div class="block w-full lg:hidden">
+                    <div class="flex flex-col py-1 group">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-semibold">Kategori</h3>
+                            
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="group-hover:rotate-90" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.58984 16.59L13.1698 12L8.58984 7.41L9.99984 6L15.9998 12L9.99984 18L8.58984 16.59Z" fill="#3A3541" fill-opacity="0.54"/>
+                            </svg>
+                        </div>
+
+                        <div class="hidden px-5 mb-4 group-hover:block">
+                            <ol class="mt-2 space-y-2 font-semibold text-gray-500 ">
+                                <li><a href="#">Digital & Teknologi</a></li>
+                                <li><a href="#">Pemasaran</a></li>
+                                <li><a href="#">Manajemen Bisnis</a></li>
+                                <li><a href="#">Pengembangan Diri</a></li>
+                                <li><a href="#">Desain</a></li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col py-1 group">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-semibold">Perusahaan</h3>
+                            
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="group-hover:rotate-90" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.58984 16.59L13.1698 12L8.58984 7.41L9.99984 6L15.9998 12L9.99984 18L8.58984 16.59Z" fill="#3A3541" fill-opacity="0.54"/>
+                        </svg>
+                        </div>
+
+                        <div class="hidden px-5 mb-4 group-hover:block">
+                            <ol class="mt-2 space-y-2 font-semibold text-gray-500 ">
+                                <li><a href="#">Tentang Kami</a></li>
+                                <li><a href="#">FAQ</a></li>
+                                <li><a href="#">Kebijakan Privasi</a></li>
+                                <li><a href="#">Ketentuan Layanan</a></li>
+                                <li><a href="#">Bantuan</a></li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col py-1 group">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-semibold">Komunitas</h3>
+                            
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="group-hover:rotate-90" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.58984 16.59L13.1698 12L8.58984 7.41L9.99984 6L15.9998 12L9.99984 18L8.58984 16.59Z" fill="#3A3541" fill-opacity="0.54"/>
+                        </svg>
+                        </div>
+
+                        <div class="hidden px-5 mb-4 group-hover:block">
+                            <ol class="mt-2 space-y-2 font-semibold text-gray-500 ">
+                                <li><a href="#">Tips Sukses</a></li>
+                                <li><a href="#">Blog</a></li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <hr class="w-full my-4 border-t border-gray-200">
+
+            <!-- copyright -->
+            <div class="flex flex-col-reverse items-start justify-between w-full gap-2 px-4 py-2 lg:items-center sm:flex-row">
+                <p class="w-3/4 text-gray-500 text-medium">@2023 Gerobak Sayur All Rights Reserved.</p>
+
+                <div class="flex items-center gap-2 lg:gap-4">
+                    <a href="https://www.linkedin.com/" target="_blank"><img src="assets/image/sosial_media/linkedin.svg" alt="linkedin" class="rounded-full hover:bg-gray-100"></a>
+                    <a href="https://www.facebook.com/" target="_blank"><img src="assets/image/sosial_media/facebook.svg" alt="facebook" class="rounded-full hover:bg-gray-100"></a>
+                    <a href="https://www.instagram.com/" target="_blank"><img src="assets/image/sosial_media/instagram.svg" alt="instagram" class="rounded-full hover:bg-gray-100"></a>
+                    <a href="https://x.com/" target="_blank"><img src="assets/image/sosial_media/twitter.svg" alt="twitter" class="rounded-full hover:bg-gray-100"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
